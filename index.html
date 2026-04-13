@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FitTrack</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f3f4f6;
+    }
+
+    header {
+      background: #22c55e;
+      color: white;
+      padding: 20px;
+      font-size: 22px;
+      font-weight: bold;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .container {
+      padding: 20px;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    .card {
+      background: white;
+      padding: 15px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      font-size: 15px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #22c55e;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #16a34a;
+    }
+
+    .food {
+      padding: 10px;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      justify-content: space-between;
+      font-size: 15px;
+    }
+
+    .calories {
+      font-size: 28px;
+      font-weight: bold;
+      margin-top: 5px;
+    }
+
+    .meal-tag {
+      background: #e5e7eb;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      margin-left: 8px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  FitTrack 💪
+</header>
+
+<div class="container">
+
+  <!-- CALORIES -->
+  <div class="card">
+    <div>Today's Calories</div>
+    <div class="calories" id="total">0 kcal</div>
+  </div>
+
+  <!-- ADD FOOD -->
+  <div class="card">
+    <h3>Add Food</h3>
+
+    <input type="text" id="foodName" placeholder="Food name"/>
+    <input type="number" id="foodCalories" placeholder="Calories"/>
+
+    <select id="mealType">
+      <option>Breakfast</option>
+      <option>Lunch</option>
+      <option>Dinner</option>
+      <option>Snacks</option>
+    </select>
+
+    <button onclick="addFood()">Add Food</button>
+  </div>
+
+  <!-- FOOD LIST -->
+  <div class="card">
+    <h3>Diary</h3>
+    <div id="foodList"></div>
+  </div>
+
+</div>
+
+<script>
+  let foods = [];
+
+  function addFood() {
+    const name = document.getElementById("foodName").value;
+    const calories = parseInt(document.getElementById("foodCalories").value);
+    const meal = document.getElementById("mealType").value;
+
+    if (!name || !calories) return;
+
+    foods.push({ name, calories, meal });
+
+    document.getElementById("foodName").value = "";
+    document.getElementById("foodCalories").value = "";
+
+    updateUI();
+  }
+
+  function updateUI() {
+    const list = document.getElementById("foodList");
+    list.innerHTML = "";
+
+    let total = 0;
+
+    foods.forEach((f) => {
+      total += f.calories;
+
+      const div = document.createElement("div");
+      div.className = "food";
+      div.innerHTML = `
+        <span>${f.name} <span class="meal-tag">${f.meal}</span></span>
+        <strong>${f.calories} kcal</strong>
+      `;
+
+      list.appendChild(div);
+    });
+
+    document.getElementById("total").innerText = total + " kcal";
+  }
+</script>
+
+</body>
+</html>
